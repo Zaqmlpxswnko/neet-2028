@@ -1,0 +1,1426 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEET 2028 Command Center — Class 12 + Class 11 Recovery Guide</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            slate: {
+              850: '#151e32',
+              925: '#0b1120',
+              950: '#070b14',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Custom scrollbar for clean academic dashboard feel */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.25);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(148, 163, 184, 0.45);
+    }
+    .glass-card {
+      backdrop-filter: blur(12px);
+    }
+    @keyframes pulse-slow {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.6; }
+    }
+    .animate-pulse-slow {
+      animation: pulse-slow 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-emerald-500 selection:text-white transition-colors duration-200">
+
+  <!-- Toast Notification Container (Replaces alert) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Top Navigation & Live NEET 2028 Countdown Banner -->
+  <header class="sticky top-0 z-40 border-b border-slate-200 dark:border-slate-800/80 bg-white/85 dark:bg-slate-925/90 glass-card">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center justify-between py-3 gap-3">
+        <!-- Brand / Logo -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-cyan-600 flex items-center justify-center text-white font-extrabold text-lg shadow-lg shadow-emerald-500/20">
+            N28
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="font-bold text-base sm:text-lg tracking-tight">NEET 2028 Command Center</h1>
+              <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">
+                70:30 Recovery Edition
+              </span>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Class 12 Mastery + Class 11 Backlog Rescue System</p>
+          </div>
+        </div>
+
+        <!-- Live Countdown to May 7, 2028 -->
+        <div class="flex items-center gap-2 sm:gap-3 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-3 py-1.5 rounded-xl">
+          <div class="text-right hidden md:block">
+            <div class="text-[10px] uppercase tracking-wider font-semibold text-amber-600 dark:text-amber-400">Target Exam Date</div>
+            <div class="text-xs font-medium text-slate-600 dark:text-slate-300">May 7, 2028 (2:00 PM)</div>
+          </div>
+          <div class="h-6 w-px bg-slate-300 dark:bg-slate-700 hidden md:block"></div>
+          <div class="flex items-center gap-1.5 font-mono text-xs sm:text-sm font-bold">
+            <div class="bg-white dark:bg-slate-800 px-2 py-1 rounded-lg shadow-sm border border-slate-200/60 dark:border-slate-700/60 text-center">
+              <span id="cd-days" class="text-emerald-600 dark:text-emerald-400">---</span><span class="text-[10px] text-slate-400 ml-0.5">D</span>
+            </div>
+            <div class="bg-white dark:bg-slate-800 px-2 py-1 rounded-lg shadow-sm border border-slate-200/60 dark:border-slate-700/60 text-center">
+              <span id="cd-hours">--</span><span class="text-[10px] text-slate-400 ml-0.5">H</span>
+            </div>
+            <div class="bg-white dark:bg-slate-800 px-2 py-1 rounded-lg shadow-sm border border-slate-200/60 dark:border-slate-700/60 text-center">
+              <span id="cd-mins">--</span><span class="text-[10px] text-slate-400 ml-0.5">M</span>
+            </div>
+            <div class="bg-white dark:bg-slate-800 px-2 py-1 rounded-lg shadow-sm border border-slate-200/60 dark:border-slate-700/60 text-center hidden sm:block">
+              <span id="cd-secs" class="text-cyan-600 dark:text-cyan-400">--</span><span class="text-[10px] text-slate-400 ml-0.5">S</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Theme & Backup Controls -->
+        <div class="flex items-center gap-2">
+          <button onclick="exportData()" title="Export Backup JSON" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-xs font-medium flex items-center gap-1.5 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+            <span class="hidden lg:inline">Backup</span>
+          </button>
+          <label title="Import Backup JSON" class="cursor-pointer p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-xs font-medium flex items-center gap-1.5 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+            <span class="hidden lg:inline">Restore</span>
+            <input type="file" id="import-file" accept=".json" class="hidden" onchange="importData(event)" />
+          </label>
+          <button id="theme-toggle" onclick="toggleTheme()" aria-label="Toggle Theme" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-amber-400 transition">
+            <svg id="sun-icon" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+            <svg id="moon-icon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="flex items-center gap-1 overflow-x-auto pb-2 pt-1 no-scrollbar" id="main-tabs">
+        <button data-tab="dashboard" class="tab-btn active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition flex items-center gap-2 bg-emerald-500 text-white shadow-sm">
+          <span>📊</span> Command Dashboard
+        </button>
+        <button data-tab="syllabus" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition flex items-center gap-2 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70">
+          <span>📚</span> NEET Syllabus Tracker
+        </button>
+        <button data-tab="roadmap" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition flex items-center gap-2 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70">
+          <span>🧭</span> 70:30 Recovery Roadmap
+        </button>
+        <button data-tab="prerequisites" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition flex items-center gap-2 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70">
+          <span>🔗</span> Class 11 → 12 Bridge & Guide
+        </button>
+        <button data-tab="mocks" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition flex items-center gap-2 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70">
+          <span>🎯</span> Mock Tests & Mistake Log
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- ==================== TAB 1: DASHBOARD ==================== -->
+    <section id="tab-dashboard" class="tab-content space-y-6">
+      <!-- Realistic Recovery Status Banner -->
+      <div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-slate-900 via-slate-850 to-slate-900 dark:from-slate-900 dark:via-emerald-950/30 dark:to-slate-900 border border-slate-200 dark:border-emerald-500/25 p-5 sm:p-6 text-white shadow-xl">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="space-y-2 max-w-2xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/30 text-amber-300 text-xs font-semibold">
+              <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+              Status: Class 12 Active — Plenty of Time for 680+ if Disciplined
+            </div>
+            <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">
+              Don't Panic About Class 11. <span class="text-emerald-400">Protect Your Class 12 First.</span>
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              The #1 mistake students with a wasted Class 11 make is abandoning Class 12 to finish Class 11—ending up with <em>both</em> classes ruined. Follow the <strong>70:30 Rule</strong>: 70% daily energy on current Class 12 chapters, 30% fixed daily slot on Class 11 prerequisites &amp; high-yield backlogs.
+            </p>
+          </div>
+
+          <!-- Daily Study Streak & Check-in Widget -->
+          <div class="flex flex-wrap sm:flex-nowrap items-center gap-3 bg-slate-950/60 border border-slate-700/70 p-4 rounded-2xl shrink-0">
+            <div class="text-center px-3">
+              <div class="text-2xl sm:text-3xl font-extrabold text-amber-400 font-mono" id="dash-streak">0🔥</div>
+              <div class="text-[11px] text-slate-400 font-medium uppercase tracking-wider">Day Streak</div>
+            </div>
+            <div class="h-10 w-px bg-slate-700"></div>
+            <div class="space-y-2">
+              <button id="checkin-btn" onclick="dailyCheckIn()" class="w-full px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm transition shadow-lg shadow-emerald-500/25">
+                ✓ Mark Today's 70:30 Goal Done
+              </button>
+              <div class="text-[11px] text-slate-400 text-center" id="checkin-status">Click after completing today's slots</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPI Metric Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- Overall Progress -->
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Overall NEET Syllabus</span>
+            <span class="p-1.5 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-xs font-bold" id="kpi-overall-badge">0%</span>
+          </div>
+          <div class="text-2xl sm:text-3xl font-extrabold font-mono" id="kpi-overall-pct">0.0%</div>
+          <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full mt-3 overflow-hidden">
+            <div id="kpi-overall-bar" class="h-full bg-gradient-to-r from-emerald-500 to-cyan-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-2" id="kpi-overall-sub">0 / 0 chapters mastered</p>
+        </div>
+
+        <!-- Class 12 Progress (70% Priority) -->
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-cyan-600 dark:text-cyan-400">Class 12 (70% Focus)</span>
+            <span class="px-2 py-0.5 rounded-md bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 text-[11px] font-semibold">Current</span>
+          </div>
+          <div class="text-2xl sm:text-3xl font-extrabold font-mono" id="kpi-c12-pct">0.0%</div>
+          <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full mt-3 overflow-hidden">
+            <div id="kpi-c12-bar" class="h-full bg-cyan-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-2" id="kpi-c12-sub">0 / 0 chapters completed</p>
+        </div>
+
+        <!-- Class 11 Backlog Recovery (30% Priority) -->
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-amber-600 dark:text-amber-400">Class 11 Backlog (30%)</span>
+            <span class="px-2 py-0.5 rounded-md bg-amber-500/10 text-amber-600 dark:text-amber-400 text-[11px] font-semibold">Recovery</span>
+          </div>
+          <div class="text-2xl sm:text-3xl font-extrabold font-mono" id="kpi-c11-pct">0.0%</div>
+          <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full mt-3 overflow-hidden">
+            <div id="kpi-c11-bar" class="h-full bg-amber-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-2" id="kpi-c11-sub">0 / 0 backlog chapters recovered</p>
+        </div>
+
+        <!-- Latest / Best Mock Score -->
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-purple-600 dark:text-purple-400">Mock Test High Score</span>
+            <span class="px-2 py-0.5 rounded-md bg-purple-500/10 text-purple-600 dark:text-purple-400 text-[11px] font-semibold" id="kpi-mock-count">0 Tests</span>
+          </div>
+          <div class="text-2xl sm:text-3xl font-extrabold font-mono" id="kpi-mock-best">-- <span class="text-sm font-normal text-slate-400">/ 720</span></div>
+          <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full mt-3 overflow-hidden">
+            <div id="kpi-mock-bar" class="h-full bg-purple-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-2" id="kpi-mock-avg">Log a mock test to track trend</p>
+        </div>
+      </div>
+
+      <!-- Subject-wise Breakdown & Daily Priority Focus -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Subject Progress Bars -->
+        <div class="lg:col-span-2 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="font-bold text-base sm:text-lg">Subject-Wise Mastery Breakdown</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Weighted across Lectures/NCERT, 10-Yr PYQs, Short Notes &amp; 3x Revision</p>
+            </div>
+            <button onclick="switchTab('syllabus')" class="text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:underline">
+              Open Tracker →
+            </button>
+          </div>
+
+          <div id="subject-progress-list" class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+
+        <!-- Immediate Rescue Priority Queue -->
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <h3 class="font-bold text-base sm:text-lg flex items-center gap-2">
+                <span class="text-amber-500">⚡</span> Rescue Queue
+              </h3>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-rose-500/10 text-rose-500">Do First</span>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Unfinished Class 11 prerequisite chapters needed to understand Class 12.</p>
+
+            <div id="rescue-queue-list" class="space-y-2.5">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-slate-100 dark:border-slate-800">
+            <button onclick="filterHighYieldBacklogs()" class="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-xs font-semibold transition flex items-center justify-center gap-2">
+              <span>View All Class 11 Prerequisite Chapters</span>
+              <span>→</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Daily Non-Negotiable Checklist -->
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <h3 class="font-bold text-base sm:text-lg">Today's Non-Negotiable Execution Checklist</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Resets automatically each day — build consistency over intensity</p>
+          </div>
+          <button onclick="resetDailyTasks()" class="text-xs text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 underline">Reset Today</button>
+        </div>
+        <div id="daily-tasks-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: INTERACTIVE SYLLABUS TRACKER ==================== -->
+    <section id="tab-syllabus" class="tab-content hidden space-y-5">
+      <!-- Filter & Search Toolbar -->
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold">Complete NTA NEET UG Syllabus Tracker</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Tick all 4 milestones per chapter to mark it Mastered. Auto-saved locally.</p>
+          </div>
+          <!-- Search Input -->
+          <div class="relative w-full md:w-72">
+            <input type="text" id="syllabus-search" oninput="renderSyllabus()" placeholder="Search chapter (e.g., GOC, Optics)..." class="w-full pl-9 pr-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          </div>
+        </div>
+
+        <!-- Filter Pills -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+          <!-- Class / Priority Filter -->
+          <div>
+            <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Class / Backlog Filter</label>
+            <select id="filter-class" onchange="renderSyllabus()" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500">
+              <option value="ALL">All Chapters (Class 11 + 12)</option>
+              <option value="12">Class 12 Only (Current Focus)</option>
+              <option value="11">Class 11 Only (Backlog)</option>
+              <option value="PREREQ">Class 11 Prerequisites for 12th</option>
+              <option value="HIGH_YIELD">High-Weightage Chapters Only</option>
+            </select>
+          </div>
+
+          <!-- Subject Filter -->
+          <div>
+            <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Subject</label>
+            <select id="filter-subject" onchange="renderSyllabus()" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500">
+              <option value="ALL">All Subjects (PCB)</option>
+              <option value="Physics">Physics</option>
+              <option value="Physical Chemistry">Physical Chemistry</option>
+              <option value="Organic Chemistry">Organic Chemistry</option>
+              <option value="Inorganic Chemistry">Inorganic Chemistry</option>
+              <option value="Botany">Biology — Botany</option>
+              <option value="Zoology">Biology — Zoology</option>
+            </select>
+          </div>
+
+          <!-- Completion Status Filter -->
+          <div>
+            <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Status</label>
+            <select id="filter-status" onchange="renderSyllabus()" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500">
+              <option value="ALL">All Statuses</option>
+              <option value="NOT_STARTED">Not Started (0/4)</option>
+              <option value="IN_PROGRESS">In Progress (1-3/4)</option>
+              <option value="MASTERED">Mastered (4/4)</option>
+              <option value="LOW_CONF">Low Confidence Needs Revision</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filtered Summary Strip -->
+      <div class="flex flex-wrap items-center justify-between gap-2 px-2 text-xs text-slate-500 dark:text-slate-400">
+        <span id="filtered-count-label">Showing 0 chapters</span>
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-rose-500"></span> Prerequisite for 12th</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-500"></span> High Weightage</span>
+        </div>
+      </div>
+
+      <!-- Chapters Table / Cards Container -->
+      <div id="syllabus-list" class="space-y-3">
+        <!-- Dynamically rendered chapter cards -->
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: 70:30 RECOVERY ROADMAP & TIMETABLE ==================== -->
+    <section id="tab-roadmap" class="tab-content hidden space-y-6">
+      <!-- Interactive Daily 70:30 Timetable Calculator -->
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Interactive Daily Routine Generator</span>
+            <h2 class="text-lg sm:text-xl font-bold mt-0.5">The 70:30 Class 12 + Backlog Split</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Adjust your available self-study hours (excluding school/coaching) to generate your optimal split.</p>
+          </div>
+          <div class="flex items-center gap-3 bg-slate-100 dark:bg-slate-800 p-3 rounded-xl">
+            <label for="study-hours-slider" class="text-xs font-semibold whitespace-nowrap">Self-Study Hours:</label>
+            <input type="range" id="study-hours-slider" min="4" max="12" step="0.5" value="7" oninput="updateTimetable()" class="w-28 accent-emerald-500 cursor-pointer" />
+            <span id="study-hours-val" class="font-mono font-bold text-sm text-emerald-600 dark:text-emerald-400 w-12 text-right">7.0h</span>
+          </div>
+        </div>
+
+        <div id="timetable-output" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Dynamically calculated blocks -->
+        </div>
+      </div>
+
+      <!-- 4-Phase Master Timeline to NEET 2028 -->
+      <div class="space-y-4">
+        <h3 class="text-lg font-bold px-1">4-Phase Master Recovery Timeline (Now → May 2028)</h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Phase 1 -->
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border-l-4 border-l-emerald-500 border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-xs font-bold">PHASE 1 • IMMEDIATE (Months 1–3)</span>
+              <span class="text-xs font-mono text-slate-400">Bridge + Class 12 Start</span>
+            </div>
+            <h4 class="font-bold text-base">Foundation Repair &amp; Class 12 Sync</h4>
+            <ul class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 space-y-2 list-disc pl-4">
+              <li><strong>First 21 Days Rescue:</strong> Complete Basic Maths, Vectors, Mole Concept, Atomic Structure, Chemical Bonding, and GOC Basics via one-shot/fast-track lectures + NCERT.</li>
+              <li><strong>Class 12 Zero-Backlog Rule:</strong> Never let current Class 12 chapters pile up. Finish DPPs the same day.</li>
+              <li><strong>Biology Habit:</strong> Read 4 pages of Class 11 NCERT Biology every night before sleeping.</li>
+            </ul>
+          </div>
+
+          <!-- Phase 2 -->
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border-l-4 border-l-cyan-500 border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-lg bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 text-xs font-bold">PHASE 2 • CORE BUILD (Months 4–8)</span>
+              <span class="text-xs font-mono text-slate-400">Class 12 Mastery + Weekend 11th</span>
+            </div>
+            <h4 class="font-bold text-base">Class 12 Syllabus Completion &amp; High-Yield 11th</h4>
+            <ul class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 space-y-2 list-disc pl-4">
+              <li><strong>Weekday 30% Slot:</strong> Cover high-weightage Class 11 units (Thermodynamics, Equilibrium, Human Physiology, Cell Cycle, Gravitation).</li>
+              <li><strong>Sunday 4-Hour Backlog Block:</strong> Solve 10-year NEET PYQs of 2 Class 11 chapters every Sunday.</li>
+              <li><strong>Board + NEET Integration:</strong> Write crisp derivations and NCERT definitions so Class 12 Boards become effortless.</li>
+            </ul>
+          </div>
+
+          <!-- Phase 3 -->
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border-l-4 border-l-amber-500 border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-600 dark:text-amber-400 text-xs font-bold">PHASE 3 • CONSOLIDATION (Post-Boards / Late 2027)</span>
+              <span class="text-xs font-mono text-slate-400">100% Syllabus Wrap</span>
+            </div>
+            <h4 class="font-bold text-base">Remaining Class 11 Sprint &amp; Part-Syllabus Mocks</h4>
+            <ul class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 space-y-2 list-disc pl-4">
+              <li><strong>Remaining 11th Chapters:</strong> Finish Rotational Motion, Fluids, Waves, Plant Physiology, and Morphology with NCERT focus.</li>
+              <li><strong>Short Notes &amp; Formula Sheets:</strong> Condense every Physics &amp; Physical Chemistry chapter into 2 pages.</li>
+              <li><strong>Part-Syllabus Testing:</strong> Take 2 unit tests per week combining Class 11 + Class 12 units.</li>
+            </ul>
+          </div>
+
+          <!-- Phase 4 -->
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border-l-4 border-l-purple-500 border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-lg bg-purple-500/15 text-purple-600 dark:text-purple-400 text-xs font-bold">PHASE 4 • FINAL PEAK (Jan – May 7, 2028)</span>
+              <span class="text-xs font-mono text-slate-400">35+ Full Mocks</span>
+            </div>
+            <h4 class="font-bold text-base">Full-Length Mocks, Mistake Notebook &amp; 3x Revision</h4>
+            <ul class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 space-y-2 list-disc pl-4">
+              <li><strong>2:00 PM – 5:20 PM Exam Conditioning:</strong> Write full 720-mark OMR mocks strictly during actual NEET exam hours.</li>
+              <li><strong>3-Hour Post-Mock Analysis:</strong> Every wrong or unattempted question goes into your Mistake Log.</li>
+              <li><strong>Last 30 Days:</strong> Only NCERT Biology/Inorganic line-by-line reading, Organic named reactions, and Physics formula drills.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: CLASS 11 -> 12 PREREQUISITE MAP & SURVIVAL GUIDE ==================== -->
+    <section id="tab-prerequisites" class="tab-content hidden space-y-6">
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+        <h2 class="text-lg sm:text-xl font-bold">Class 11 → Class 12 Dependency &amp; Parallel Map</h2>
+        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+          You do <strong>NOT</strong> need to finish all of Class 11 before studying Class 12. Use this exact map to study only the required Class 11 links right before their Class 12 counterparts.
+        </p>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 mt-5">
+          <!-- Physics Bridge -->
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-850 border border-slate-200 dark:border-slate-800 p-4 space-y-3">
+            <div class="flex items-center gap-2 font-bold text-cyan-600 dark:text-cyan-400">
+              <span>⚡</span> Physics Bridge &amp; Twins
+            </div>
+            <div class="space-y-2.5 text-xs">
+              <div class="p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-700/70">
+                <div class="font-bold text-slate-800 dark:text-slate-200">Must Do First (3 Days):</div>
+                <div class="text-slate-500 dark:text-slate-400 mt-0.5">Vectors, Basic Differentiation/Integration, Work-Energy Theorem</div>
+              </div>
+              <div class="p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-700/70">
+                <div class="font-bold text-emerald-600 dark:text-emerald-400">Twin Chapter Hack #1:</div>
+                <div class="text-slate-600 dark:text-slate-300 mt-0.5">Do <strong>Gravitation (11th)</strong> immediately after <strong>Electrostatics (12th)</strong> — 80% identical formulas!</div>
+              </div>
+              <div class="p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-700/70">
+                <div class="font-bold text-emerald-600 dark:text-emerald-400">Twin Chapter Hack #2:</div>
+                <div class="text-slate-600 dark:text-slate-300 mt-0.5">Do <strong>SHM &amp; Waves (11th)</strong> right alongside <strong>Alternating Current &amp; Wave Optics (12th)</strong>.</div>
+              </div>
+              <div class="p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-700/70">
+                <div class="font-bold text-amber-600 dark:text-amber-400">Independent 12th Chapters:</div>
+                <div class="text-slate-500 dark:text-slate-400 mt-0.5">Modern Physics, Semiconductors, Ray Optics, Current Electricity require minimal 11th mechanics!</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Chemistry Bridge -->
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-850 border border-slate-200 dark:border-slate-800 p-4 space-y-3">
+            <div class="flex items-center gap-2 font-bold text-amber-600 dark:text-amber-400">
+              <span>🧪</span> Chemistry Bridge (Critical)
+            </div>
+            <div class="space-y-2.5 text-xs">
+              <div class="p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-700/70">
+                <div class="font-bold text-rose-500">Before Class 12 Organic:</div>
+                <div class="text-slate-600 dark:text-slate-300 mt-0.5"><strong>GOC (Inductive, Resonance, Hyperconjugation) + Isomerism</strong> are 100% mandatory before Haloalkanes.</div>
+              </div>
+              <div class="p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-700/70">
+                <div class="font-bold text-rose-500">Before Class 12 Inorganic:</div>
+                <div class="text-slate-600 dark:text-slate-300 mt-0.5"><strong>Periodic Table + Chemical Bonding (Hybridization, VSEPR, MOT)</strong> are mandatory for d &amp; f Block and Coordination Compounds.</div>
+              </div>
+              <div class="p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-700/70">
+                <div class="font-bold text-emerald-600 dark:text-emerald-400">Before Class 12 Physical:</div>
+                <div class="text-slate-600 dark:text-slate-300 mt-0.5"><strong>Mole Concept + Redox Reactions</strong> cover everything needed for Solutions, Electrochemistry &amp; Kinetics.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Biology Bridge -->
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-850 border border-slate-200 dark:border-slate-800 p-4 space-y-3">
+            <div class="flex items-center gap-2 font-bold text-emerald-600 dark:text-emerald-400">
+              <span>🧬</span> Biology Bridge (360 Marks Engine)
+            </div>
+            <div class="space-y-2.5 text-xs">
+              <div class="p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-700/70">
+                <div class="font-bold text-rose-500">Before Genetics &amp; Biotech:</div>
+                <div class="text-slate-600 dark:text-slate-300 mt-0.5"><strong>Cell: The Unit of Life + Cell Cycle &amp; Cell Division</strong> (Mitosis/Meiosis stages) + <strong>Biomolecules</strong>.</div>
+              </div>
+              <div class="p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-700/70">
+                <div class="font-bold text-emerald-600 dark:text-emerald-400">Independent 12th Goldmines:</div>
+                <div class="text-slate-600 dark:text-slate-300 mt-0.5">Reproduction, Ecology, and Human Health &amp; Disease can be mastered directly from NCERT without 11th!</div>
+              </div>
+              <div class="p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-700/70">
+                <div class="font-bold text-cyan-600 dark:text-cyan-400">The 350+ Biology Rule:</div>
+                <div class="text-slate-600 dark:text-slate-300 mt-0.5">Zero outside coaching modules. Memorize every NCERT line, diagram label, summary box, and scientist name.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subject-Specific Execution Rules -->
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <h3 class="text-lg font-bold">Non-Negotiable Subject Execution Rules for NEET 2028</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+          <div class="p-4 rounded-xl bg-cyan-500/5 border border-cyan-500/20 space-y-2">
+            <div class="font-bold text-cyan-600 dark:text-cyan-400">Physics (Target: 155–170/180)</div>
+            <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+              Never passively watch lectures. Pause and solve examples yourself. Solve <strong>120–150 MCQs per chapter</strong> (NCERT Exemplar + 15-Year NEET PYQs + JEE Main recent easy-moderate PYQs). Maintain a separate Formula &amp; Trick Notebook.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl bg-amber-500/5 border border-amber-500/20 space-y-2">
+            <div class="font-bold text-amber-600 dark:text-amber-400">Chemistry (Target: 160–175/180)</div>
+            <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+              <strong>Inorganic &amp; Organic:</strong> NCERT is the ultimate Bible—highlight every exception, reagent, and color change. <strong>Physical:</strong> Practice calculation speed without a calculator; master log approximations and formula rearrangements.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl bg-emerald-500/5 border border-emerald-500/20 space-y-2">
+            <div class="font-bold text-emerald-600 dark:text-emerald-400">Biology (Target: 345–360/360)</div>
+            <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+              Read NCERT actively using the <strong>"Question-Making Technique"</strong>—turn every paragraph into Assertion-Reason and Statement I/II questions. Revise each chapter at least 6–8 times before May 2028.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: MOCK TESTS & MISTAKE LOG ==================== -->
+    <section id="tab-mocks" class="tab-content hidden space-y-6">
+      <!-- Log New Mock Test Form -->
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div>
+          <h2 class="text-lg sm:text-xl font-bold">Mock Test Score Tracker (720 Marks Scale)</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Track your part-syllabus and full-syllabus scores to ensure steady upward progression.</p>
+        </div>
+
+        <form id="mock-form" onsubmit="addMockTest(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
+          <div class="lg:col-span-2">
+            <label class="block text-[11px] font-semibold uppercase text-slate-500 mb-1">Test Name / Syllabus Type</label>
+            <input type="text" id="mock-name" required placeholder="e.g., Minor Test 04 (Electro + GOC)" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold uppercase text-slate-500 mb-1">Physics (/180)</label>
+            <input type="number" id="mock-phy" min="-45" max="180" required placeholder="140" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-mono" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold uppercase text-slate-500 mb-1">Chemistry (/180)</label>
+            <input type="number" id="mock-chem" min="-45" max="180" required placeholder="150" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-mono" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold uppercase text-slate-500 mb-1">Biology (/360)</label>
+            <input type="number" id="mock-bio" min="-90" max="360" required placeholder="320" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-mono" />
+          </div>
+          <div class="flex items-end">
+            <button type="submit" class="w-full py-2 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm transition shadow-md shadow-emerald-500/20">
+              + Log Score
+            </button>
+          </div>
+        </form>
+
+        <!-- Visual Bar Chart of Mock Tests -->
+        <div id="mock-chart-container" class="pt-4 border-t border-slate-100 dark:border-slate-800">
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-3">Score Progression Trend</div>
+          <div id="mock-bars" class="flex items-end gap-3 h-36 overflow-x-auto pb-2 px-2 bg-slate-50 dark:bg-slate-950/60 rounded-xl border border-slate-200/60 dark:border-slate-800">
+            <!-- Dynamically populated bars -->
+          </div>
+        </div>
+
+        <!-- Mock History Table -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 text-[11px] uppercase">
+                <th class="py-2.5 px-3">Date</th>
+                <th class="py-2.5 px-3">Test Name</th>
+                <th class="py-2.5 px-3">Phy</th>
+                <th class="py-2.5 px-3">Chem</th>
+                <th class="py-2.5 px-3">Bio</th>
+                <th class="py-2.5 px-3">Total (/720)</th>
+                <th class="py-2.5 px-3 text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="mock-table-body" class="divide-y divide-slate-100 dark:divide-slate-800">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Digital Mistake & Weak-Topic Notebook -->
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div>
+          <h3 class="text-lg font-bold">Mistake &amp; NCERT Line-Miss Notebook</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Log every silly error, forgotten exception, or NCERT trap so you never repeat it in NEET 2028.</p>
+        </div>
+
+        <form onsubmit="addMistake(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+          <div>
+            <select id="mistake-subject" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm">
+              <option value="Physics">Physics</option>
+              <option value="Chemistry">Chemistry</option>
+              <option value="Biology">Biology</option>
+            </select>
+          </div>
+          <div>
+            <select id="mistake-type" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm">
+              <option value="NCERT Line Miss">NCERT Line / Diagram Miss</option>
+              <option value="Conceptual Gap">Conceptual Gap</option>
+              <option value="Formula / Calculation">Formula / Calculation Error</option>
+              <option value="Silly / Read Wrong">Misread "Incorrect/Not"</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2 flex gap-2">
+            <input type="text" id="mistake-note" required placeholder="e.g., Cr2O7^2- is orange in acidic medium, yellow in basic..." class="flex-1 px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm" />
+            <button type="submit" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm whitespace-nowrap transition">
+              Save Note
+            </button>
+          </div>
+        </form>
+
+        <div id="mistakes-list" class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 mt-8 border-t border-slate-200 dark:border-slate-800/80 text-center text-xs text-slate-500 dark:text-slate-400">
+    <p>NEET 2028 Command Center • Built for Class 12 Students Recovering Class 11 • All progress is saved automatically in your browser.</p>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. COMPLETE NTA NEET UG SYLLABUS DATASET (CLASS 11 & CLASS 12)
+    // =========================================================================
+    const SYLLABUS_DATA = [
+      // --- PHYSICS: CLASS 11 ---
+      { id: 'p11_1', cls: 11, subject: 'Physics', name: 'Units, Measurements & Basic Maths/Vectors', tag: 'PREREQ', weight: 'High' },
+      { id: 'p11_2', cls: 11, subject: 'Physics', name: 'Motion in a Straight Line & Plane (Kinematics)', tag: 'PREREQ', weight: 'High' },
+      { id: 'p11_3', cls: 11, subject: 'Physics', name: 'Laws of Motion & Friction', tag: 'PREREQ', weight: 'High' },
+      { id: 'p11_4', cls: 11, subject: 'Physics', name: 'Work, Energy and Power', tag: 'PREREQ', weight: 'High' },
+      { id: 'p11_5', cls: 11, subject: 'Physics', name: 'System of Particles & Rotational Motion', tag: 'HIGH_YIELD', weight: 'High' },
+      { id: 'p11_6', cls: 11, subject: 'Physics', name: 'Gravitation (Pair with Electrostatics)', tag: 'HIGH_YIELD', weight: 'High' },
+      { id: 'p11_7', cls: 11, subject: 'Physics', name: 'Mechanical Properties of Solids & Fluids', tag: 'STANDARD', weight: 'Medium' },
+      { id: 'p11_8', cls: 11, subject: 'Physics', name: 'Thermal Properties, Thermodynamics & KTG', tag: 'HIGH_YIELD', weight: 'High' },
+      { id: 'p11_9', cls: 11, subject: 'Physics', name: 'Oscillations (SHM) & Waves', tag: 'PREREQ', weight: 'High' },
+
+      // --- PHYSICS: CLASS 12 ---
+      { id: 'p12_1', cls: 12, subject: 'Physics', name: 'Electric Charges, Fields & Gauss Law', tag: 'HIGH_YIELD', weight: 'High' },
+      { id: 'p12_2', cls: 12, subject: 'Physics', name: 'Electrostatic Potential & Capacitance', tag: 'HIGH_YIELD', weight: 'High' },
+      { id: 'p12_3', cls: 12, subject: 'Physics', name: 'Current Electricity & Electrical Instruments', tag: 'HIGH_YIELD', weight: 'High' },
+      { id: 'p12_4', cls: 12, subject: 'Physics', name: 'Moving Charges & Magnetism', tag: 'HIGH_YIELD', weight: 'High' },
+      { id: 'p12_5', cls: 12, subject: 'Physics', name: 'Magnetism and Matter', tag: 'STANDARD', weight: 'Low' },
+      { id: 'p12_6', cls: 12, subject: 'Physics', name: 'Electromagnetic Induction (EMI)', tag: 'STANDARD', weight: 'Medium' },
+      { id: 'p12_7', cls: 12, subject: 'Physics', name: 'Alternating Current (AC) & EM Waves', tag: 'HIGH_YIELD', weight: 'High' },
+      { id: 'p12_8', cls: 12, subject: 'Physics', name: 'Ray Optics & Optical Instruments', tag: 'HIGH_YIELD', weight: 'High' },
+      { id: 'p12_9', cls: 12, subject: 'Physics', name: 'Wave Optics', tag: 'STANDARD', weight: 'Medium' },
+      { id: 'p12_10', cls: 12, subject: 'Physics', name: 'Dual Nature, Atoms & Nuclei (Modern Physics)', tag: 'HIGH_YIELD', weight: 'Very High' },
+      { id: 'p12_11', cls: 12, subject: 'Physics', name: 'Semiconductor Electronics & Logic Gates', tag: 'HIGH_YIELD', weight: 'High' },
+
+      // --- PHYSICAL CHEMISTRY: CLASS 11 & 12 ---
+      { id: 'pc11_1', cls: 11, subject: 'Physical Chemistry', name: 'Some Basic Concepts of Chemistry (Mole Concept)', tag: 'PREREQ', weight: 'High' },
+      { id: 'pc11_2', cls: 11, subject: 'Physical Chemistry', name: 'Structure of Atom', tag: 'PREREQ', weight: 'High' },
+      { id: 'pc11_3', cls: 11, subject: 'Physical Chemistry', name: 'Chemical Thermodynamics', tag: 'HIGH_YIELD', weight: 'High' },
+      { id: 'pc11_4', cls: 11, subject: 'Physical Chemistry', name: 'Chemical & Ionic Equilibrium', tag: 'HIGH_YIELD', weight: 'High' },
+      { id: 'pc11_5', cls: 11, subject: 'Physical Chemistry', name: 'Redox Reactions', tag: 'PREREQ', weight: 'Medium' },
+      { id: 'pc12_1', cls: 12, subject: 'Physical Chemistry', name: 'Solutions & Colligative Properties', tag: 'HIGH_YIELD', weight: 'High' },
+      { id: 'pc12_2', cls: 12, subject: 'Physical Chemistry', name: 'Electrochemistry', tag: 'HIGH_YIELD', weight: 'High' },
+      { id: 'pc12_3', cls: 12, subject: 'Physical Chemistry', name: 'Chemical Kinetics', tag: 'HIGH_YIELD', weight: 'High' },
+
+      // --- INORGANIC CHEMISTRY: CLASS 11 & 12 ---
+      { id: 'ic11_1', cls: 11, subject: 'Inorganic Chemistry', name: 'Classification of Elements & Periodicity', tag: 'PREREQ', weight: 'High' },
+      { id: 'ic11_2', cls: 11, subject: 'Inorganic Chemistry', name: 'Chemical Bonding & Molecular Structure', tag: 'PREREQ', weight: 'Very High' },
+      { id: 'ic11_3', cls: 11, subject: 'Inorganic Chemistry', name: 'p-Block Elements (Group 13 & 14 Trends)', tag: 'STANDARD', weight: 'Medium' },
+      { id: 'ic12_1', cls: 12, subject: 'Inorganic Chemistry', name: 'p-Block Elements (Group 15 to 18 Trends)', tag: 'HIGH_YIELD', weight: 'High' },
+      { id: 'ic12_2', cls: 12, subject: 'Inorganic Chemistry', name: 'd- and f-Block Elements', tag: 'HIGH_YIELD', weight: 'High' },
+      { id: 'ic12_3', cls: 12, subject: 'Inorganic Chemistry', name: 'Coordination Compounds', tag: 'HIGH_YIELD', weight: 'Very High' },
+
+      // --- ORGANIC CHEMISTRY: CLASS 11 & 12 ---
+      { id: 'oc11_1', cls: 11, subject: 'Organic Chemistry', name: 'Organic Chemistry: Basic Principles (GOC & Isomerism)', tag: 'PREREQ', weight: 'Very High' },
+      { id: 'oc11_2', cls: 11, subject: 'Organic Chemistry', name: 'Hydrocarbons (Alkanes, Alkenes, Alkynes, Benzene)', tag: 'PREREQ', weight: 'High' },
+      { id: 'oc11_3', cls: 11, subject: 'Organic Chemistry', name: 'Purification & Qualitative/Quantitative Analysis', tag: 'HIGH_YIELD', weight: 'Medium' },
+      { id: 'oc12_1', cls: 12, subject: 'Organic Chemistry', name: 'Haloalkanes and Haloarenes', tag: 'HIGH_YIELD', weight: 'High' },
+      { id: 'oc12_2', cls: 12, subject: 'Organic Chemistry', name: 'Alcohols, Phenols and Ethers', tag: 'HIGH_YIELD', weight: 'High' },
+      { id: 'oc12_3', cls: 12, subject: 'Organic Chemistry', name: 'Aldehydes, Ketones and Carboxylic Acids', tag: 'HIGH_YIELD', weight: 'Very High' },
+      { id: 'oc12_4', cls: 12, subject: 'Organic Chemistry', name: 'Amines & Diazonium Salts', tag: 'HIGH_YIELD', weight: 'High' },
+      { id: 'oc12_5', cls: 12, subject: 'Organic Chemistry', name: 'Biomolecules (Carbohydrates, Proteins, DNA/RNA)', tag: 'HIGH_YIELD', weight: 'High' },
+
+      // --- BOTANY: CLASS 11 & 12 ---
+      { id: 'b11_1', cls: 11, subject: 'Botany', name: 'The Living World & Biological Classification', tag: 'HIGH_YIELD', weight: 'High' },
+      { id: 'b11_2', cls: 11, subject: 'Botany', name: 'Plant Kingdom', tag: 'HIGH_YIELD', weight: 'High' },
+      { id: 'b11_3', cls: 11, subject: 'Botany', name: 'Morphology of Flowering Plants', tag: 'HIGH_YIELD', weight: 'High' },
+      { id: 'b11_4', cls: 11, subject: 'Botany', name: 'Anatomy of Flowering Plants', tag: 'STANDARD', weight: 'Medium' },
+      { id: 'b11_5', cls: 11, subject: 'Botany', name: 'Cell: The Unit of Life', tag: 'PREREQ', weight: 'High' },
+      { id: 'b11_6', cls: 11, subject: 'Botany', name: 'Cell Cycle and Cell Division', tag: 'PREREQ', weight: 'Very High' },
+      { id: 'b11_7', cls: 11, subject: 'Botany', name: 'Photosynthesis in Higher Plants', tag: 'HIGH_YIELD', weight: 'High' },
+      { id: 'b11_8', cls: 11, subject: 'Botany', name: 'Respiration in Plants & Plant Growth Regulators', tag: 'HIGH_YIELD', weight: 'High' },
+      { id: 'b12_1', cls: 12, subject: 'Botany', name: 'Sexual Reproduction in Flowering Plants', tag: 'HIGH_YIELD', weight: 'High' },
+      { id: 'b12_2', cls: 12, subject: 'Botany', name: 'Principles of Inheritance and Variation', tag: 'HIGH_YIELD', weight: 'Very High' },
+      { id: 'b12_3', cls: 12, subject: 'Botany', name: 'Molecular Basis of Inheritance', tag: 'HIGH_YIELD', weight: 'Very High' },
+      { id: 'b12_4', cls: 12, subject: 'Botany', name: 'Microbes in Human Welfare', tag: 'STANDARD', weight: 'Medium' },
+      { id: 'b12_5', cls: 12, subject: 'Botany', name: 'Organisms and Populations', tag: 'HIGH_YIELD', weight: 'High' },
+      { id: 'b12_6', cls: 12, subject: 'Botany', name: 'Ecosystem & Biodiversity and Conservation', tag: 'HIGH_YIELD', weight: 'High' },
+
+      // --- ZOOLOGY: CLASS 11 & 12 ---
+      { id: 'z11_1', cls: 11, subject: 'Zoology', name: 'Animal Kingdom', tag: 'HIGH_YIELD', weight: 'High' },
+      { id: 'z11_2', cls: 11, subject: 'Zoology', name: 'Structural Organisation in Animals (Frog & Tissues)', tag: 'STANDARD', weight: 'Medium' },
+      { id: 'z11_3', cls: 11, subject: 'Zoology', name: 'Biomolecules (Enzymes, Proteins, Lipids)', tag: 'PREREQ', weight: 'High' },
+      { id: 'z11_4', cls: 11, subject: 'Zoology', name: 'Breathing and Exchange of Gases', tag: 'STANDARD', weight: 'Medium' },
+      { id: 'z11_5', cls: 11, subject: 'Zoology', name: 'Body Fluids and Circulation', tag: 'HIGH_YIELD', weight: 'High' },
+      { id: 'z11_6', cls: 11, subject: 'Zoology', name: 'Excretory Products and their Elimination', tag: 'STANDARD', weight: 'Medium' },
+      { id: 'z11_7', cls: 11, subject: 'Zoology', name: 'Locomotion and Movement', tag: 'HIGH_YIELD', weight: 'High' },
+      { id: 'z11_8', cls: 11, subject: 'Zoology', name: 'Neural Control & Chemical Coordination (Endocrine)', tag: 'HIGH_YIELD', weight: 'High' },
+      { id: 'z12_1', cls: 12, subject: 'Zoology', name: 'Human Reproduction & Reproductive Health', tag: 'HIGH_YIELD', weight: 'High' },
+      { id: 'z12_2', cls: 12, subject: 'Zoology', name: 'Evolution', tag: 'HIGH_YIELD', weight: 'High' },
+      { id: 'z12_3', cls: 12, subject: 'Zoology', name: 'Human Health and Disease', tag: 'HIGH_YIELD', weight: 'High' },
+      { id: 'z12_4', cls: 12, subject: 'Zoology', name: 'Biotechnology: Principles and Processes', tag: 'HIGH_YIELD', weight: 'Very High' },
+      { id: 'z12_5', cls: 12, subject: 'Zoology', name: 'Biotechnology and its Applications', tag: 'HIGH_YIELD', weight: 'High' }
+    ];
+
+    const DEFAULT_DAILY_TASKS = [
+      { id: 'dt_1', text: 'Class 12 Current Topic: Lecture + Same-Day DPP (70% Slot)', done: false },
+      { id: 'dt_2', text: 'Class 11 Backlog Slot: 1.5–2 hrs Prerequisite/Backlog Study (30% Slot)', done: false },
+      { id: 'dt_3', text: 'Solve at least 45 Physics/Physical Chem MCQs with timer', done: false },
+      { id: 'dt_4', text: 'Read 4+ pages of NCERT Biology (Line-by-Line + Diagrams)', done: false },
+      { id: 'dt_5', text: 'Revise Organic Named Reactions / Inorganic NCERT Trends (15 mins)', done: false },
+      { id: 'dt_6', text: 'Log any tricky question or silly error into Mistake Notebook', done: false }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE & LOCALSTORAGE PERSISTENCE
+    // =========================================================================
+    const STORAGE_KEY = 'neet2028_command_center_v1';
+
+    let appState = {
+      theme: 'dark',
+      chapters: {}, // { [id]: { lec: bool, pyq: bool, notes: bool, rev: bool, conf: 'Low'|'Med'|'High' } }
+      streak: 0,
+      lastCheckInDate: null,
+      dailyTasks: JSON.parse(JSON.stringify(DEFAULT_DAILY_TASKS)),
+      lastTaskResetDate: new Date().toDateString(),
+      mocks: [],
+      mistakes: []
+    };
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          appState = { ...appState, ...parsed };
+        }
+        // Reset daily tasks if a new day has started
+        const today = new Date().toDateString();
+        if (appState.lastTaskResetDate !== today) {
+          appState.dailyTasks = JSON.parse(JSON.stringify(DEFAULT_DAILY_TASKS));
+          appState.lastTaskResetDate = today;
+        }
+        // Ensure every chapter has an entry
+        SYLLABUS_DATA.forEach(ch => {
+          if (!appState.chapters[ch.id]) {
+            appState.chapters[ch.id] = { lec: false, pyq: false, notes: false, rev: false, conf: 'Low' };
+          }
+        });
+      } catch (e) {
+        console.error('Error loading state:', e);
+      }
+      applyTheme();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.error('Error saving state:', e);
+      }
+    }
+
+    // =========================================================================
+    // 3. UI UTILITIES (TOASTS, THEME, TABS, LIVE COUNTDOWN)
+    // =========================================================================
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const bg = type === 'success'
+        ? 'bg-emerald-600 text-white'
+        : type === 'warn'
+        ? 'bg-amber-600 text-white'
+        : 'bg-slate-800 text-white';
+      toast.className = `${bg} px-4 py-2.5 rounded-xl shadow-lg text-xs sm:text-sm font-semibold flex items-center gap-2 transition-all duration-300 transform translate-y-2 opacity-0`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
+    }
+
+    function applyTheme() {
+      const html = document.documentElement;
+      if (appState.theme === 'dark') {
+        html.classList.add('dark');
+      } else {
+        html.classList.remove('dark');
+      }
+    }
+
+    function toggleTheme() {
+      appState.theme = appState.theme === 'dark' ? 'light' : 'dark';
+      applyTheme();
+      saveState();
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+      document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        if (btn.dataset.tab === tabId) {
+          btn.classList.add('active', 'bg-emerald-500', 'text-white', 'shadow-sm');
+          btn.classList.remove('text-slate-600', 'dark:text-slate-300', 'hover:bg-slate-100', 'dark:hover:bg-slate-800/70');
+        } else {
+          btn.classList.remove('active', 'bg-emerald-500', 'text-white', 'shadow-sm');
+          btn.classList.add('text-slate-600', 'dark:text-slate-300', 'hover:bg-slate-100', 'dark:hover:bg-slate-800/70');
+        }
+      });
+
+      if (tabId === 'dashboard') renderDashboard();
+      if (tabId === 'syllabus') renderSyllabus();
+      if (tabId === 'roadmap') updateTimetable();
+      if (tabId === 'mocks') renderMocksAndMistakes();
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    // Live Countdown to First Sunday of May 2028 (May 7, 2028 14:00 IST)
+    function updateCountdown() {
+      const target = new Date('2028-05-07T14:00:00+05:30').getTime();
+      const now = Date.now();
+      const diff = Math.max(0, target - now);
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cd-days').textContent = String(days).padStart(3, '0');
+      document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+      document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+    }
+
+    // =========================================================================
+    // 4. DASHBOARD RENDERING & STREAK LOGIC
+    // =========================================================================
+    function getChapterPoints(chId) {
+      const st = appState.chapters[chId];
+      if (!st) return 0;
+      return (st.lec ? 1 : 0) + (st.pyq ? 1 : 0) + (st.notes ? 1 : 0) + (st.rev ? 1 : 0);
+    }
+
+    function renderDashboard() {
+      const totalChapters = SYLLABUS_DATA.length;
+      const maxPoints = totalChapters * 4;
+      let earnedPoints = 0;
+      let masteredTotal = 0;
+
+      let c12Chapters = 0, c12Points = 0, c12Mastered = 0;
+      let c11Chapters = 0, c11Points = 0, c11Mastered = 0;
+
+      const subjects = ['Physics', 'Physical Chemistry', 'Organic Chemistry', 'Inorganic Chemistry', 'Botany', 'Zoology'];
+      const subStats = {};
+      subjects.forEach(s => subStats[s] = { total: 0, points: 0, mastered: 0 });
+
+      SYLLABUS_DATA.forEach(ch => {
+        const pts = getChapterPoints(ch.id);
+        earnedPoints += pts;
+        if (pts === 4) masteredTotal++;
+
+        if (ch.cls === 12) {
+          c12Chapters++;
+          c12Points += pts;
+          if (pts === 4) c12Mastered++;
+        } else {
+          c11Chapters++;
+          c11Points += pts;
+          if (pts === 4) c11Mastered++;
+        }
+
+        subStats[ch.subject].total++;
+        subStats[ch.subject].points += pts;
+        if (pts === 4) subStats[ch.subject].mastered++;
+      });
+
+      const overallPct = ((earnedPoints / maxPoints) * 100).toFixed(1);
+      const c12Pct = ((c12Points / (c12Chapters * 4)) * 100).toFixed(1);
+      const c11Pct = ((c11Points / (c11Chapters * 4)) * 100).toFixed(1);
+
+      document.getElementById('kpi-overall-pct').textContent = `${overallPct}%`;
+      document.getElementById('kpi-overall-badge').textContent = `${Math.round(overallPct)}%`;
+      document.getElementById('kpi-overall-bar').style.width = `${overallPct}%`;
+      document.getElementById('kpi-overall-sub').textContent = `${masteredTotal} / ${totalChapters} chapters fully mastered`;
+
+      document.getElementById('kpi-c12-pct').textContent = `${c12Pct}%`;
+      document.getElementById('kpi-c12-bar').style.width = `${c12Pct}%`;
+      document.getElementById('kpi-c12-sub').textContent = `${c12Mastered} / ${c12Chapters} Class 12 chapters done`;
+
+      document.getElementById('kpi-c11-pct').textContent = `${c11Pct}%`;
+      document.getElementById('kpi-c11-bar').style.width = `${c11Pct}%`;
+      document.getElementById('kpi-c11-sub').textContent = `${c11Mastered} / ${c11Chapters} Class 11 chapters recovered`;
+
+      // Mock KPI
+      document.getElementById('kpi-mock-count').textContent = `${appState.mocks.length} Tests`;
+      if (appState.mocks.length > 0) {
+        const best = Math.max(...appState.mocks.map(m => m.total));
+        const avg = Math.round(appState.mocks.reduce((a, b) => a + b.total, 0) / appState.mocks.length);
+        document.getElementById('kpi-mock-best').innerHTML = `${best} <span class="text-sm font-normal text-slate-400">/ 720</span>`;
+        document.getElementById('kpi-mock-bar').style.width = `${Math.max(0, (best / 720) * 100)}%`;
+        document.getElementById('kpi-mock-avg').textContent = `Average Score: ${avg} / 720`;
+      } else {
+        document.getElementById('kpi-mock-best').innerHTML = `-- <span class="text-sm font-normal text-slate-400">/ 720</span>`;
+        document.getElementById('kpi-mock-bar').style.width = `0%`;
+        document.getElementById('kpi-mock-avg').textContent = `Log a mock test to track trend`;
+      }
+
+      // Streak UI
+      document.getElementById('dash-streak').textContent = `${appState.streak}🔥`;
+      const today = new Date().toDateString();
+      const checkinBtn = document.getElementById('checkin-btn');
+      const checkinStatus = document.getElementById('checkin-status');
+      if (appState.lastCheckInDate === today) {
+        checkinBtn.textContent = '✓ Completed Today!';
+        checkinBtn.classList.replace('bg-emerald-500', 'bg-slate-700');
+        checkinBtn.classList.replace('text-slate-950', 'text-emerald-400');
+        checkinStatus.textContent = 'Great discipline! Come back tomorrow.';
+      } else {
+        checkinBtn.textContent = "✓ Mark Today's 70:30 Goal Done";
+        checkinBtn.classList.remove('bg-slate-700', 'text-emerald-400');
+        checkinBtn.classList.add('bg-emerald-500', 'text-slate-950');
+        checkinStatus.textContent = 'Click after completing today’s slots';
+      }
+
+      // Subject Breakdown Cards
+      const subContainer = document.getElementById('subject-progress-list');
+      const colorMap = {
+        'Physics': 'bg-cyan-500',
+        'Physical Chemistry': 'bg-amber-500',
+        'Organic Chemistry': 'bg-rose-500',
+        'Inorganic Chemistry': 'bg-purple-500',
+        'Botany': 'bg-emerald-500',
+        'Zoology': 'bg-teal-500'
+      };
+      subContainer.innerHTML = subjects.map(sub => {
+        const info = subStats[sub];
+        const pct = Math.round((info.points / (info.total * 4)) * 100);
+        return `
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-850 border border-slate-200/70 dark:border-slate-800 space-y-2">
+            <div class="flex items-center justify-between text-xs font-semibold">
+              <span>${sub}</span>
+              <span class="font-mono text-slate-500 dark:text-slate-400">${pct}% (${info.mastered}/${info.total})</span>
+            </div>
+            <div class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+              <div class="h-full ${colorMap[sub]} rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Rescue Queue (Top 4 Unfinished Class 11 Prerequisites)
+      const rescueList = document.getElementById('rescue-queue-list');
+      const prereqs = SYLLABUS_DATA.filter(ch => ch.cls === 11 && ch.tag === 'PREREQ' && getChapterPoints(ch.id) < 4).slice(0, 4);
+      if (prereqs.length === 0) {
+        rescueList.innerHTML = `<div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-xs text-emerald-600 dark:text-emerald-400 font-semibold">🎉 All Class 11 Prerequisite chapters are mastered! Move to High-Yield 11th backlogs.</div>`;
+      } else {
+        rescueList.innerHTML = prereqs.map(ch => {
+          const pts = getChapterPoints(ch.id);
+          return `
+            <div onclick="jumpToChapter('${ch.id}')" class="cursor-pointer p-3 rounded-xl bg-slate-50 hover:bg-slate-100 dark:bg-slate-850 dark:hover:bg-slate-800 border border-slate-200/70 dark:border-slate-800 flex items-center justify-between gap-2 transition">
+              <div class="min-w-0">
+                <div class="text-xs font-bold truncate">${ch.name}</div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400">${ch.subject} • Class 11 Prereq</div>
+              </div>
+              <span class="shrink-0 px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-600 dark:text-amber-400 font-mono text-[11px] font-bold">${pts}/4</span>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Daily Checklist
+      renderDailyTasks();
+    }
+
+    function dailyCheckIn() {
+      const today = new Date().toDateString();
+      if (appState.lastCheckInDate === today) {
+        showToast('Already checked in for today!', 'warn');
+        return;
+      }
+      appState.streak += 1;
+      appState.lastCheckInDate = today;
+      saveState();
+      renderDashboard();
+      showToast(`Streak increased to ${appState.streak} days! Keep going!`);
+    }
+
+    function renderDailyTasks() {
+      const grid = document.getElementById('daily-tasks-grid');
+      grid.innerHTML = appState.dailyTasks.map((task, idx) => `
+        <label class="cursor-pointer flex items-start gap-3 p-3.5 rounded-xl border transition ${
+          task.done
+            ? 'bg-emerald-500/10 border-emerald-500/30 text-slate-500 dark:text-slate-400 line-through'
+            : 'bg-slate-50 dark:bg-slate-850 border-slate-200/80 dark:border-slate-800 hover:border-emerald-500/40'
+        }">
+          <input type="checkbox" ${task.done ? 'checked' : ''} onchange="toggleDailyTask(${idx})" class="mt-0.5 w-4 h-4 rounded accent-emerald-500 cursor-pointer" />
+          <span class="text-xs sm:text-sm font-medium leading-snug">${task.text}</span>
+        </label>
+      `).join('');
+    }
+
+    function toggleDailyTask(idx) {
+      appState.dailyTasks[idx].done = !appState.dailyTasks[idx].done;
+      saveState();
+      renderDailyTasks();
+    }
+
+    function resetDailyTasks() {
+      appState.dailyTasks.forEach(t => t.done = false);
+      saveState();
+      renderDailyTasks();
+      showToast('Daily checklist reset');
+    }
+
+    function filterHighYieldBacklogs() {
+      switchTab('syllabus');
+      document.getElementById('filter-class').value = 'PREREQ';
+      document.getElementById('filter-subject').value = 'ALL';
+      document.getElementById('filter-status').value = 'ALL';
+      renderSyllabus();
+    }
+
+    function jumpToChapter(chId) {
+      const ch = SYLLABUS_DATA.find(c => c.id === chId);
+      if (!ch) return;
+      switchTab('syllabus');
+      document.getElementById('filter-class').value = 'ALL';
+      document.getElementById('filter-subject').value = 'ALL';
+      document.getElementById('filter-status').value = 'ALL';
+      document.getElementById('syllabus-search').value = ch.name.split('(')[0].trim();
+      renderSyllabus();
+    }
+
+    // =========================================================================
+    // 5. INTERACTIVE SYLLABUS TRACKER RENDERING
+    // =========================================================================
+    function renderSyllabus() {
+      const search = document.getElementById('syllabus-search').value.toLowerCase().trim();
+      const clsFilter = document.getElementById('filter-class').value;
+      const subFilter = document.getElementById('filter-subject').value;
+      const statusFilter = document.getElementById('filter-status').value;
+
+      const filtered = SYLLABUS_DATA.filter(ch => {
+        const st = appState.chapters[ch.id];
+        const pts = getChapterPoints(ch.id);
+
+        if (search && !ch.name.toLowerCase().includes(search) && !ch.subject.toLowerCase().includes(search)) {
+          return false;
+        }
+        if (clsFilter === '11' && ch.cls !== 11) return false;
+        if (clsFilter === '12' && ch.cls !== 12) return false;
+        if (clsFilter === 'PREREQ' && ch.tag !== 'PREREQ') return false;
+        if (clsFilter === 'HIGH_YIELD' && ch.tag !== 'HIGH_YIELD' && ch.weight !== 'Very High') return false;
+
+        if (subFilter !== 'ALL' && ch.subject !== subFilter) return false;
+
+        if (statusFilter === 'NOT_STARTED' && pts !== 0) return false;
+        if (statusFilter === 'IN_PROGRESS' && (pts === 0 || pts === 4)) return false;
+        if (statusFilter === 'MASTERED' && pts !== 4) return false;
+        if (statusFilter === 'LOW_CONF' && st.conf !== 'Low') return false;
+
+        return true;
+      });
+
+      document.getElementById('filtered-count-label').textContent = `Showing ${filtered.length} of ${SYLLABUS_DATA.length} chapters`;
+
+      const container = document.getElementById('syllabus-list');
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-8 text-center space-y-2">
+            <div class="text-2xl">🔍</div>
+            <div class="font-bold text-sm">No chapters match your current filter</div>
+            <p class="text-xs text-slate-500">Try clearing the search bar or switching filters to "All".</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map(ch => {
+        const st = appState.chapters[ch.id];
+        const pts = getChapterPoints(ch.id);
+        const isMastered = pts === 4;
+
+        const tagBadge = ch.tag === 'PREREQ'
+          ? `<span class="px-2 py-0.5 rounded-md bg-rose-500/15 text-rose-600 dark:text-rose-400 text-[10px] font-bold">PREREQ FOR 12TH</span>`
+          : ch.tag === 'HIGH_YIELD'
+          ? `<span class="px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-600 dark:text-amber-400 text-[10px] font-bold">HIGH YIELD</span>`
+          : `<span class="px-2 py-0.5 rounded-md bg-slate-500/15 text-slate-600 dark:text-slate-400 text-[10px] font-semibold">STANDARD</span>`;
+
+        const clsBadge = ch.cls === 11
+          ? `<span class="px-2 py-0.5 rounded-md bg-amber-500/10 text-amber-600 dark:text-amber-300 border border-amber-500/20 text-[10px] font-mono font-bold">CLASS 11</span>`
+          : `<span class="px-2 py-0.5 rounded-md bg-cyan-500/10 text-cyan-600 dark:text-cyan-300 border border-cyan-500/20 text-[10px] font-mono font-bold">CLASS 12</span>`;
+
+        return `
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border ${isMastered ? 'border-emerald-500/40' : 'border-slate-200 dark:border-slate-800'} p-4 shadow-sm transition">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+              <!-- Chapter Title & Badges -->
+              <div class="space-y-1.5 min-w-0 flex-1">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  ${clsBadge}
+                  <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">${ch.subject}</span>
+                  ${tagBadge}
+                  ${isMastered ? '<span class="px-2 py-0.5 rounded-md bg-emerald-500 text-slate-950 text-[10px] font-extrabold">MASTERED ✓</span>' : ''}
+                </div>
+                <h4 class="font-bold text-sm sm:text-base text-slate-900 dark:text-slate-100">${ch.name}</h4>
+              </div>
+
+              <!-- 4 Stage Checkboxes + Confidence Selector -->
+              <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+                ${renderMilestoneCheckbox(ch.id, 'lec', 'Lec / NCERT', st.lec)}
+                ${renderMilestoneCheckbox(ch.id, 'pyq', '10Y PYQs', st.pyq)}
+                ${renderMilestoneCheckbox(ch.id, 'notes', 'Short Notes', st.notes)}
+                ${renderMilestoneCheckbox(ch.id, 'rev', '3x Rev', st.rev)}
+
+                <select onchange="updateConfidence('${ch.id}', this.value)" aria-label="Confidence Level" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold border cursor-pointer focus:outline-none ${
+                  st.conf === 'High'
+                    ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-600 dark:text-emerald-400'
+                    : st.conf === 'Med'
+                    ? 'bg-amber-500/10 border-amber-500/30 text-amber-600 dark:text-amber-400'
+                    : 'bg-rose-500/10 border-rose-500/30 text-rose-600 dark:text-rose-400'
+                }">
+                  <option value="Low" ${st.conf === 'Low' ? 'selected' : ''}>Conf: Low</option>
+                  <option value="Med" ${st.conf === 'Med' ? 'selected' : ''}>Conf: Med</option>
+                  <option value="High" ${st.conf === 'High' ? 'selected' : ''}>Conf: High</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderMilestoneCheckbox(chId, field, label, checked) {
+      return `
+        <label class="cursor-pointer select-none inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-xs font-semibold transition ${
+          checked
+            ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-700 dark:text-emerald-300'
+            : 'bg-slate-50 dark:bg-slate-850 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:border-slate-400'
+        }">
+          <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleChapterField('${chId}', '${field}')" class="w-3.5 h-3.5 rounded accent-emerald-500 cursor-pointer" />
+          <span>${label}</span>
+        </label>
+      `;
+    }
+
+    function toggleChapterField(chId, field) {
+      appState.chapters[chId][field] = !appState.chapters[chId][field];
+      saveState();
+      renderSyllabus();
+      if (getChapterPoints(chId) === 4) {
+        showToast('Chapter Mastered! Keep the momentum going!');
+      }
+    }
+
+    function updateConfidence(chId, val) {
+      appState.chapters[chId].conf = val;
+      saveState();
+      renderSyllabus();
+    }
+
+    // =========================================================================
+    // 6. 70:30 TIMETABLE CALCULATOR
+    // =========================================================================
+    function updateTimetable() {
+      const hours = parseFloat(document.getElementById('study-hours-slider').value);
+      document.getElementById('study-hours-val').textContent = `${hours.toFixed(1)}h`;
+
+      const c12Hours = (hours * 0.70).toFixed(1);
+      const c11Hours = (hours * 0.30).toFixed(1);
+
+      const container = document.getElementById('timetable-output');
+      container.innerHTML = `
+        <div class="p-4 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-cyan-600 dark:text-cyan-400">Slot 1 • 70% Class 12 Focus</span>
+            <span class="font-mono font-extrabold text-base text-cyan-600 dark:text-cyan-400">${c12Hours} hrs/day</span>
+          </div>
+          <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+            Revise today's Class 12 school/coaching notes, solve current chapter DPPs, and read Class 12 NCERT line-by-line so zero new backlogs form.
+          </p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-amber-600 dark:text-amber-400">Slot 2 • 30% Class 11 Recovery</span>
+            <span class="font-mono font-extrabold text-base text-amber-600 dark:text-amber-400">${c11Hours} hrs/day</span>
+          </div>
+          <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+            Dedicated fixed time (e.g., 8:30 PM – 10:30 PM) strictly for Class 11 prerequisites &amp; high-yield chapters: 60% lecture/NCERT + 40% NEET PYQs.
+          </p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Sunday • Weekly Backlog Accelerator</span>
+            <span class="font-mono font-extrabold text-base text-emerald-600 dark:text-emerald-400">+4.0 hrs Bonus</span>
+          </div>
+          <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+            Use Sunday mornings for a 3-hour mock test or completing 1 full Class 11 Biology/Inorganic chapter + 100 PYQs.
+          </p>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 7. MOCK TEST & MISTAKE LOG LOGIC
+    // =========================================================================
+    function addMockTest(e) {
+      e.preventDefault();
+      const name = document.getElementById('mock-name').value.trim();
+      const phy = parseInt(document.getElementById('mock-phy').value, 10);
+      const chem = parseInt(document.getElementById('mock-chem').value, 10);
+      const bio = parseInt(document.getElementById('mock-bio').value, 10);
+      const total = phy + chem + bio;
+
+      appState.mocks.push({
+        id: Date.now(),
+        date: new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: '2-digit' }),
+        name,
+        phy,
+        chem,
+        bio,
+        total
+      });
+
+      saveState();
+      e.target.reset();
+      renderMocksAndMistakes();
+      showToast(`Mock Test Logged: ${total}/720`);
+    }
+
+    function deleteMockTest(id) {
+      appState.mocks = appState.mocks.filter(m => m.id !== id);
+      saveState();
+      renderMocksAndMistakes();
+      showToast('Mock test removed', 'warn');
+    }
+
+    function addMistake(e) {
+      e.preventDefault();
+      const subject = document.getElementById('mistake-subject').value;
+      const type = document.getElementById('mistake-type').value;
+      const note = document.getElementById('mistake-note').value.trim();
+
+      appState.mistakes.unshift({
+        id: Date.now(),
+        subject,
+        type,
+        note,
+        date: new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short' })
+      });
+
+      saveState();
+      document.getElementById('mistake-note').value = '';
+      renderMocksAndMistakes();
+      showToast('Saved to Mistake Notebook');
+    }
+
+    function deleteMistake(id) {
+      appState.mistakes = appState.mistakes.filter(m => m.id !== id);
+      saveState();
+      renderMocksAndMistakes();
+    }
+
+    function renderMocksAndMistakes() {
+      const barsEl = document.getElementById('mock-bars');
+      const tbody = document.getElementById('mock-table-body');
+
+      if (appState.mocks.length === 0) {
+        barsEl.innerHTML = `<div class="w-full h-full flex items-center justify-center text-xs text-slate-400">No mock tests logged yet. Add your first score above!</div>`;
+        tbody.innerHTML = `<tr><td colspan="7" class="py-6 text-center text-xs text-slate-400">No mock tests recorded yet.</td></tr>`;
+      } else {
+        barsEl.innerHTML = appState.mocks.map(m => {
+          const heightPct = Math.max(8, Math.min(100, Math.round((m.total / 720) * 100)));
+          const barColor = m.total >= 650 ? 'bg-emerald-500' : m.total >= 550 ? 'bg-cyan-500' : 'bg-amber-500';
+          return `
+            <div class="flex flex-col items-center justify-end h-full min-w-[54px] pt-2">
+              <span class="text-[10px] font-mono font-bold mb-1">${m.total}</span>
+              <div class="w-8 ${barColor} rounded-t-lg transition-all duration-500" style="height: ${heightPct}%"></div>
+              <span class="text-[9px] text-slate-400 mt-1 truncate max-w-[54px]">${m.date}</span>
+            </div>
+          `;
+        }).join('');
+
+        tbody.innerHTML = [...appState.mocks].reverse().map(m => `
+          <tr class="hover:bg-slate-50 dark:hover:bg-slate-850/60">
+            <td class="py-2.5 px-3 font-mono text-xs text-slate-500">${m.date}</td>
+            <td class="py-2.5 px-3 font-semibold">${m.name}</td>
+            <td class="py-2.5 px-3 font-mono">${m.phy}</td>
+            <td class="py-2.5 px-3 font-mono">${m.chem}</td>
+            <td class="py-2.5 px-3 font-mono">${m.bio}</td>
+            <td class="py-2.5 px-3 font-mono font-bold text-emerald-600 dark:text-emerald-400">${m.total}</td>
+            <td class="py-2.5 px-3 text-right">
+              <button onclick="deleteMockTest(${m.id})" class="text-xs text-rose-500 hover:underline">Delete</button>
+            </td>
+          </tr>
+        `).join('');
+      }
+
+      const mistakesEl = document.getElementById('mistakes-list');
+      if (appState.mistakes.length === 0) {
+        mistakesEl.innerHTML = `<div class="col-span-full text-center py-6 text-xs text-slate-400 border border-dashed border-slate-200 dark:border-slate-800 rounded-xl">Your Mistake Notebook is empty. Log tricky NCERT points or test errors here!</div>`;
+      } else {
+        mistakesEl.innerHTML = appState.mistakes.map(item => `
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-850 border border-slate-200 dark:border-slate-800 flex items-start justify-between gap-3">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-600 dark:text-amber-400 text-[10px] font-bold">${item.subject}</span>
+                <span class="text-[10px] font-semibold text-slate-500">${item.type} • ${item.date}</span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-800 dark:text-slate-200 leading-snug">${item.note}</p>
+            </div>
+            <button onclick="deleteMistake(${item.id})" class="text-slate-400 hover:text-rose-500 text-xs font-bold px-1.5 py-0.5">✕</button>
+          </div>
+        `).join('');
+      }
+    }
+
+    // =========================================================================
+    // 8. JSON EXPORT & IMPORT BACKUP
+    // =========================================================================
+    function exportData() {
+      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `NEET_2028_Tracker_Backup_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Backup JSON downloaded!');
+    }
+
+    function importData(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const imported = JSON.parse(e.target.result);
+          if (imported && imported.chapters) {
+            appState = { ...appState, ...imported };
+            saveState();
+            renderDashboard();
+            renderSyllabus();
+            renderMocksAndMistakes();
+            showToast('Progress restored successfully!');
+          } else {
+            showToast('Invalid backup file format', 'warn');
+          }
+        } catch (err) {
+          showToast('Failed to read JSON file', 'warn');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // =========================================================================
+    // 9. INITIALIZATION
+    // =========================================================================
+    window.onload = function() {
+      loadState();
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+      renderDashboard();
+      updateTimetable();
+    };
+  </script>
+</body>
+</html>
